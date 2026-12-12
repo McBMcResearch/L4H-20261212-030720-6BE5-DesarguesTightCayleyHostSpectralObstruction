@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A proper subgroup of a group of order thirty has at most fifteen vertices, and a connected twenty vertex induced copy would fit in no such component.",
+      "clause": "candidate-domain",
+      "conclusion": "The final exclusion applies to each such connected Cayley candidate, as required for a possible host of the connected Desargues graph.",
+      "definitions": "A finite set models the connection set, and additive subgroup closure expresses generation of the entire vertex group.",
+      "dependencies": "Section Two defines Cayley graphs and Lemma Two dot Three identifies their components with cosets of the generated subgroup.",
+      "hypotheses": "The domain fixes order thirty, set size six, exclusion of zero, symmetry under negation and generation of the group.",
+      "nonvacuity": "The cyclic group of order thirty with the positive and negative representatives of one, two and three meets all outer host hypotheses.",
+      "quantifiers": "The universal binders cover every finite additive abelian group of order thirty and every six element connection set meeting the source conditions.",
+      "scope_and_credit": "The candidate is the order thirty and degree six case singled out by Fokam Souop and Bitjoka in Problem Two and Remark Six dot Seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an equal pair the difference is zero, so the Lean expression and the distinct vertex convention agree on the diagonal.",
+      "clause": "adjacency-matrix",
+      "conclusion": "This matrix represents the adjacency operator in the tightness condition and yields the host spectrum via its characteristic polynomial.",
+      "definitions": "The real adjacency matrix assigns one for a difference in the connection set and zero otherwise.",
+      "dependencies": "The difference convention is the one in Section Two and is used again in the complement neighbor count.",
+      "hypotheses": "Excluding zero makes the diagonal vanish, and inverse closure makes the matrix symmetric.",
+      "nonvacuity": "For an edge its nonzero difference belongs to the connection set, and the six element set gives six ones in each row.",
+      "quantifiers": "Each matrix entry is defined for an arbitrary ordered pair of elements of the host group.",
+      "scope_and_credit": "The matrix records the authors’ Cayley adjacency definition for all candidates in the tight subquestion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first and last used indices are zero and nineteen. The interlacing guard confines the final branch to index nineteen.",
+      "clause": "desargues-spectrum",
+      "conclusion": "The six successive eigenvalue blocks have values three, two, one, negative one, negative two and negative three and multiplicities one, four, five, five, four and one.",
+      "definitions": "The graph is the incidence graph between the two element and three element subsets of a five element set, with edges given by containment.",
+      "dependencies": "Complementing the three element subsets gives the Petersen disjointness block. Its constant line and the two eigenvalues on the orthogonal complement give the stated signed spectrum of the bipartite graph.",
+      "hypotheses": "Proposition Four dot Eleven identifies this incidence model and its cubicity. Its two vertex classes each have ten elements.",
+      "nonvacuity": "The block lengths sum to twenty and the displayed graph supplies an actual adjacency matrix with this spectrum.",
+      "quantifiers": "The target uses the fixed spectrum of the Desargues graph, indexed at the twenty positions of its sorted adjacency eigenvalue list.",
+      "scope_and_credit": "Proposition Four dot Eleven supplies the graph model. The sorted spectrum is the graph invariant used to instantiate the interlacing condition cited in Remark Six dot Seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ten element set and its twenty element complement make the centered indicator nonzero and of mean zero.",
+      "clause": "tight-complement",
+      "conclusion": "The zero count inside the chosen set gives independence and the count of three outside gives the centered indicator equation with eigenvalue negative three.",
+      "definitions": "The filtered finite set counts neighbors lying in the proposed complement through the same difference relation as host adjacency.",
+      "dependencies": "The proof of Lemma Six dot One derives exactly these counts, and its character basis argument gives the stated nontrivial character consequence.",
+      "hypotheses": "The tightness equality specializes to ten times six equaling twenty times three, and the host has constant row sum six.",
+      "nonvacuity": "The size bound allows both parts to exist. Whether the resulting counts are compatible with the spectral inequalities is the question under review.",
+      "quantifiers": "One ten element subset is chosen for a given host and the neighbor count is imposed on every vertex of that host.",
+      "scope_and_credit": "The tightness and its character consequence come from Fokam Souop and Bitjoka. The character condition follows from the vector equation imposed through the counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first and last entries are at zero and twenty-nine. The order check and polynomial product only use this prefix.",
+      "clause": "host-spectrum",
+      "conclusion": "The conjunction forces the sequence prefix to be the descending host spectrum and admits repeated eigenvalues.",
+      "definitions": "A product of real monic linear factors ties the sequence to the characteristic polynomial and lists every eigenvalue with its multiplicity.",
+      "dependencies": "This step uses the characteristic polynomial of the real adjacency matrix and the finite dimensional spectral theorem.",
+      "hypotheses": "The adjacency matrix is symmetric because the connection set is inverse closed, so the characteristic polynomial splits over the reals.",
+      "nonvacuity": "A real symmetric thirty dimensional matrix supplies such a sequence, and any arbitrary extension beyond the prefix has the same effect on the target.",
+      "quantifiers": "A real valued sequence is chosen for the same host as the complement. Ordering applies to all ordered pairs of indices in its thirty entry prefix.",
+      "scope_and_credit": "The multiplicity convention is the adjacency eigenvalue convention for Cauchy interlacing in the authors’ Remark Six dot Seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the later index is ten, and at nineteen it is twenty-nine. All entries referenced are inside the two finite spectra.",
+      "clause": "cauchy-interlacing",
+      "conclusion": "The lower inequality uses the later host index and the upper inequality uses the unshifted host index.",
+      "definitions": "The fixed Desargues eigenvalue sits between the host entry ten positions later and the host entry at the identical index in descending order.",
+      "dependencies": "Cauchy interlacing for a principal submatrix is the necessary condition cited in Remark Six dot Seven.",
+      "hypotheses": "Deleting ten vertices gives the gap between the sizes of the host and the induced graph, and determines the shift in Cauchy interlacing.",
+      "nonvacuity": "The comparisons allow equality and include the extreme Desargues eigenvalues, so no boundary or multiplicity case is discarded.",
+      "quantifiers": "Every nonnegative index below twenty is checked against the same host spectrum, with both comparisons imposed at each index.",
+      "scope_and_credit": "This clause instantiates the authors’ comparison of the adjacency spectra of the graph and host at the tight order thirty candidate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The scope fixes order thirty and degree six. The non-tight degree five question is the following independent part of the paper sentence.",
+      "clause": "exclusion-direction",
+      "conclusion": "A proof establishes the spectral exclusion and a disproof supplies compatibility in some allowed host. The question asks whether these necessary conditions suffice.",
+      "definitions": "A joint witness is a host subset and spectrum satisfying exactly the displayed tightness and Cauchy interlacing conditions.",
+      "dependencies": "Lemma Six dot One and Remark Six dot Seven specify the conditions tested. The checked SAT result addresses actual induced embeddings.",
+      "hypotheses": "The common host hypotheses precede the negation, and the size, neighbor count, spectrum and interlacing constraints all occur inside it.",
+      "nonvacuity": "The domain admits connected Cayley hosts at these parameters, and a counterexample can test the sufficiency of the conditions directly.",
+      "quantifiers": "For each allowed group and connection set the negated existential ranges jointly over a complement candidate and the descending host spectrum.",
+      "scope_and_credit": "Fokam Souop and Bitjoka explicitly pose this subquestion in Problem Two. Theorem Five dot One and Theorem Six dot Six give the previously known computational result and computer-free partial bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "626ed12b1b011a15440fa55b0251d2fa1b05386a1574e8005d1b125ad096c66c",
+  "repository": "lean4human/L4H-20261212-030720-6BE5-DesarguesTightCayleyHostSpectralObstruction",
+  "reviewer_operation": "site-review-Fxaf7HupXPlD1hW5eDjnzLJ_CIdujCrv5hHv-iXgn_M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem Two expressly asks whether the tightness lemma, possibly with interlacing, excludes the order thirty and degree six candidate. The audit accounts for the Cayley domain and adjacency relation, the Desargues spectrum, the whole tight complement condition, the host spectrum with multiplicities, every interlacing index and the final exclusion. The character-sum conclusion follows from the centered indicator equation, and the possible witness in the question is precisely a joint witness for the two necessary conditions.",
+  "source_digest": "98096c5660d5d91942bac6caff9937081671cdbcf72fc06f3f7c4ce2eeb8b731",
+  "target_id": "proposition"
+}

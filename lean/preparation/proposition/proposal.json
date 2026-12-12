@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\Gamma$ be a finite abelian group of order $30$, written additively, and let $S\\subseteq\\Gamma\\setminus\\{0\\}$ be an inverse-closed generating set of size $6$. In $X=\\operatorname{Cay}(\\Gamma,S)$, distinct $x,y$ are adjacent exactly when $x-y\\in S$. Any induced copy of $D$ would lie in one component of $X$. A proper subgroup of a group of order $30$ has size at most $15$, so the host of an induced copy must be connected. The candidate is tight since $(30-20)\\cdot6=20(6-3)$.",
+      "id": "candidate-domain",
+      "lean_fragment": "  ∀ (A : Type) [AddCommGroup A] [Fintype A] [DecidableEq A] (S : Finset A),\n    Fintype.card A = 30 →\n    S.card = 6 →\n    0 ∉ S →\n    (∀ s : A, s ∈ S ↔ -s ∈ S) →\n    AddSubgroup.closure (↑S : Set A) = ⊤ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In $X=\\operatorname{Cay}(\\Gamma,S)$, distinct $x,y$ are adjacent exactly when $x-y\\in S$.",
+      "id": "adjacency-matrix",
+      "lean_fragment": "fun x y => if x - y ∈ S then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $D$ be the Desargues graph. Its vertices are the two-element and three-element subsets of $\\{1,2,3,4,5\\}$, with adjacency given by containment of a two-element set in a three-element set. It has $20$ vertices, each of degree $3$. In decreasing order its adjacency eigenvalues consist of $3,2,1,-1,-2,-3$ with respective multiplicities $1,4,5,5,4,1$.",
+      "id": "desargues-spectrum",
+      "lean_fragment": "noncomputable def desarguesEigenvalue (i : ℕ) : ℝ :=\n  if i = 0 then 3\n  else if i < 5 then 2\n  else if i < 10 then 1\n  else if i < 15 then -1\n  else if i < 19 then -2\n  else -3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. There is a set $W\\subseteq\\Gamma$ of size $10$ that is independent in $X$, and every vertex outside $W$ has exactly $3$ neighbors in $W$. For the adjacency matrix $A_X$ this is equivalent to\n$$\nA_X\\left(\\mathbf 1_W-\\tfrac13\\mathbf 1\\right)\n=-3\\left(\\mathbf 1_W-\\tfrac13\\mathbf 1\\right).\n$$\nThus Lemma 6.1 requires an eigenvalue $-3$ given by a nontrivial character sum and places the centered indicator in its eigenspace.",
+      "id": "tight-complement",
+      "lean_fragment": "      W.card = 10 ∧\n      (∀ x : A, (W.filter fun w => x - w ∈ S).card = (if x ∈ W then 0 else 3)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. With adjacency eigenvalues $\\lambda_0\\geq\\cdots\\geq\\lambda_{19}$ of $D$ and $\\mu_0\\geq\\cdots\\geq\\mu_{29}$ of $X$, both counted with multiplicity, one has",
+      "id": "host-spectrum",
+      "lean_fragment": "      (∀ i j : ℕ, i ≤ j → j < 30 → μ j ≤ μ i) ∧\n      (tightCayleyAdjacency A S).charpoly =\n        (Finset.univ.prod fun j : Fin 30 => Polynomial.X - Polynomial.C (μ j.val)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. With adjacency eigenvalues $\\lambda_0\\geq\\cdots\\geq\\lambda_{19}$ of $D$ and $\\mu_0\\geq\\cdots\\geq\\mu_{29}$ of $X$, both counted with multiplicity, one has\n$$\n\\mu_{i+10}\\leq\\lambda_i\\leq\\mu_i\\qquad(0\\leq i<20).\n$$",
+      "id": "cauchy-interlacing",
+      "lean_fragment": "      (∀ i : ℕ, i < 20 → μ (i + 10) ≤ desarguesEigenvalue i ∧\n        desarguesEigenvalue i ≤ μ i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give a structural contradiction from these conditions or exhibit a host and a set that satisfy both. The Lean target asserts that the two conditions cannot hold simultaneously.",
+      "id": "exclusion-direction",
+      "lean_fragment": "    ¬ ∃ (W : Finset A) (μ : ℕ → ℝ),\n      W.card = 10 ∧\n      (∀ x : A, (W.filter fun w => x - w ∈ S).card = (if x ∈ W then 0 else 3)) ∧\n      (∀ i j : ℕ, i ≤ j → j < 30 → μ j ≤ μ i) ∧\n      (tightCayleyAdjacency A S).charpoly =\n        (Finset.univ.prod fun j : Fin 30 => Polynomial.X - Polynomial.C (μ j.val)) ∧\n      (∀ i : ℕ, i < 20 → μ (i + 10) ≤ desarguesEigenvalue i ∧\n        desarguesEigenvalue i ≤ μ i)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5e945f578123f3b3eeb0abac3d54b2eee29f16a1",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement fixes the candidate parameters and tests simultaneous compatibility of the complement neighbor counts and the two adjacency spectra. A proof resolves the exclusion and a counterexample demonstrates compatibility.",
+      "credit": "Rigobert Fokam Souop and Laurent Bitjoka pose the question in the first part of the last sentence of Problem Two. They establish the minimum order of thirty-two using checked satisfiability exclusions and a cube construction, and prove a computer-free lower bound of thirty.",
+      "motivation": "A computer-free lower bound leaves the tight candidate of order thirty and degree six for the Desargues graph. The question asks whether the tightness lemma and adjacency eigenvalue interlacing together exclude that candidate.",
+      "statement": "Do the tightness conditions of Lemma 6.1 together with Cauchy interlacing exclude the order $30$, degree $6$ candidate for an induced abelian Cayley host of the Desargues graph? More precisely, can any host $X$ as above satisfy both of the following?\n\n1. There is a set $W\\subseteq\\Gamma$ of size $10$ that is independent in $X$, and every vertex outside $W$ has exactly $3$ neighbors in $W$. For the adjacency matrix $A_X$ this is equivalent to\n$$\nA_X\\left(\\mathbf 1_W-\\tfrac13\\mathbf 1\\right)\n=-3\\left(\\mathbf 1_W-\\tfrac13\\mathbf 1\\right).\n$$\nThus Lemma 6.1 requires an eigenvalue $-3$ given by a nontrivial character sum and places the centered indicator in its eigenspace.\n2. With adjacency eigenvalues $\\lambda_0\\geq\\cdots\\geq\\lambda_{19}$ of $D$ and $\\mu_0\\geq\\cdots\\geq\\mu_{29}$ of $X$, both counted with multiplicity, one has\n$$\n\\mu_{i+10}\\leq\\lambda_i\\leq\\mu_i\\qquad(0\\leq i<20).\n$$\n\nGive a structural contradiction from these conditions or exhibit a host and a set that satisfy both. The Lean target asserts that the two conditions cannot hold simultaneously. Theorem 5.1 uses checked SAT exclusions to establish $\\eta(D)=32$, and the computer-free Theorem 6.6 gives $\\eta(D)\\geq30$. The classification in Theorem 6.4 requires a host of odd order.",
+      "title": "Can tightness and spectral interlacing rule out a thirty-vertex six-regular abelian Cayley host of the Desargues graph?"
+    },
+    "zh": {
+      "contribution": "形式命题固定候选的阶数和度数，检验补集的邻点计数与邻接谱交错能否同时成立。证明将说明两项必要条件无法同时成立，反例将给出同时满足两项条件的宿主。",
+      "credit": "Rigobert Fokam Souop 和 Laurent Bitjoka 在第二题末句前半提出本问。两人通过经核验的可满足性排除证书及超立方体构造确立最小阶数为三十二，并给出无计算机辅助的三十阶下界。",
+      "motivation": "德萨格图的无计算机下界留下了三十阶六度的紧候选。原作者询问紧性引理与邻接谱交错能否共同排除这个候选。",
+      "statement": "引理 6.1 的紧性条件与柯西谱交错能否共同排除德萨格图的 $30$ 阶 $6$ 度诱导阿贝尔凯莱宿主？具体地，是否存在上述宿主 $X$ 同时满足以下两项？\n\n1. 存在大小为 $10$ 的集合 $W\\subseteq\\Gamma$，在 $X$ 中为独立集，且 $W$ 外每个顶点在 $W$ 内恰有 $3$ 个邻点。用邻接矩阵 $A_X$ 表示，这等价于\n$$\nA_X\\left(\\mathbf 1_W-\\tfrac13\\mathbf 1\\right)\n=-3\\left(\\mathbf 1_W-\\tfrac13\\mathbf 1\\right).\n$$\n因此引理 6.1 要求特征值 $-3$ 由某个非平凡特征标和给出，且中心化示性函数属于该特征空间。\n2. 将 $D$ 与 $X$ 的邻接特征值分别按重数降序排列为 $\\lambda_0\\geq\\cdots\\geq\\lambda_{19}$ 与 $\\mu_0\\geq\\cdots\\geq\\mu_{29}$，则有\n$$\n\\mu_{i+10}\\leq\\lambda_i\\leq\\mu_i\\qquad(0\\leq i<20).\n$$\n\n请从这些条件推导结构性矛盾，或给出同时满足两项条件的宿主与集合。Lean 目标断言这两项条件无法同时成立。定理 5.1 通过经核验的 SAT 排除确立 $\\eta(D)=32$，无计算机辅助的定理 6.6 给出 $\\eta(D)\\geq30$。定理 6.4 的分类要求宿主为奇数阶。",
+      "title": "紧性与谱交错能否排除德萨格图的三十阶六度阿贝尔凯莱宿主？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-030720-6BE5-DesarguesTightCayleyHostSpectralObstruction",
+  "review_scope": {
+    "boundary_cases": "The interlacing checks all twenty Desargues entries and the host comparisons end at the thirtieth entry. Non-strict inequalities admit ties.",
+    "correspondence": {
+      "conclusion": "The frozen positive proposition says that no allowed host can satisfy both sets of necessary conditions. A counterexample would refute the sufficiency of the stated conditions.",
+      "correspondence": "The neighbor counts encode the centered indicator eigenvector condition. The characteristic polynomial and descending order determine the host eigenvalues, and the two pointwise inequalities implement Cauchy interlacing.",
+      "definitions": "Section Two defines the finite additive Cayley graph, Proposition Four dot Eleven identifies the Desargues incidence graph, and Lemma Six dot One describes its hypothetical tight complement in the host.",
+      "hypotheses": "The host is connected, abelian, of order thirty and degree six. The subset under consideration has ten vertices and the host spectrum is its real adjacency spectrum counted with multiplicity.",
+      "reviewer": "site-review-Fxaf7HupXPlD1hW5eDjnzLJ_CIdujCrv5hHv-iXgn_M",
+      "scope": "The tight order thirty and degree six candidate is the expressly posed first part of the last sentence. The order thirty and degree five question and the overall structural lower bound have separate scopes.",
+      "source_statement": "The reviewed statement is the first question in the last sentence of Problem Two under Open Problems in version one, read with Remark Six dot Seven."
+    },
+    "dependencies": "The source correspondence uses the paper’s connected reduction, graph construction, tightness lemma and interlacing remark. Lean imports Mathlib for finite groups and the characteristic polynomial of a real matrix.",
+    "domains": "Host vertices range over a finite additive abelian group, subsets are finite sets, and the ordered spectra are real lists represented through bounded natural indices.",
+    "nonvacuity": "Connected order thirty Cayley candidates exist with six distinct nonzero symmetric generators, and sets of ten vertices are available in each candidate. Compatibility of the further conditions remains the question.",
+    "preparer": "site-publication-5e945f578123f3b3eeb0abac3d54b2eee29f16a1",
+    "reviewer": "site-review-Fxaf7HupXPlD1hW5eDjnzLJ_CIdujCrv5hHv-iXgn_M",
+    "source_sha256": "98096c5660d5d91942bac6caff9937081671cdbcf72fc06f3f7c4ce2eeb8b731",
+    "target_digest": "30a36bc89d088706c9854f58a48ee6eaece2a17169928657d6fa69ed512a8220"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rigobert Fokam Souop",
+      "Laurent Bitjoka"
+    ],
+    "locator": "Section Eight, Problem Two, the question about excluding the tight order-thirty, degree-six candidate for the Desargues graph by Lemma Six dot One, possibly with interlacing.",
+    "path": "README.md",
+    "prior_credit": "The authors give the cube construction in Proposition Four dot Eleven and prove the exact order using checked SAT exclusions in Theorem Five dot One and Table Two. Their computer-free proof in Theorem Six dot Six reaches thirty. Remark Six dot Seven identifies the tight candidate and the character-sum constraint.",
+    "revision": "5e945f578123f3b3eeb0abac3d54b2eee29f16a1",
+    "sha256": "98096c5660d5d91942bac6caff9937081671cdbcf72fc06f3f7c4ce2eeb8b731"
+  },
+  "source_digest": "98096c5660d5d91942bac6caff9937081671cdbcf72fc06f3f7c4ce2eeb8b731",
+  "sources": {
+    "README.md": {
+      "sha256": "98096c5660d5d91942bac6caff9937081671cdbcf72fc06f3f7c4ce2eeb8b731"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def tightCayleyAdjacency (A : Type) [AddCommGroup A] [DecidableEq A]\n    (S : Finset A) : Matrix A A ℝ :=\n  fun x y => if x - y ∈ S then 1 else 0\n\n-- The eigenvalues of the Desargues graph in decreasing order, indexed from zero.\nnoncomputable def desarguesEigenvalue (i : ℕ) : ℝ :=\n  if i = 0 then 3\n  else if i < 5 then 2\n  else if i < 10 then 1\n  else if i < 15 then -1\n  else if i < 19 then -2\n  else -3\n\ndef wishpool_target_prop : Prop :=\n  ∀ (A : Type) [AddCommGroup A] [Fintype A] [DecidableEq A] (S : Finset A),\n    Fintype.card A = 30 →\n    S.card = 6 →\n    0 ∉ S →\n    (∀ s : A, s ∈ S ↔ -s ∈ S) →\n    AddSubgroup.closure (↑S : Set A) = ⊤ →\n    ¬ ∃ (W : Finset A) (μ : ℕ → ℝ),\n      W.card = 10 ∧\n      (∀ x : A, (W.filter fun w => x - w ∈ S).card = (if x ∈ W then 0 else 3)) ∧\n      (∀ i j : ℕ, i ≤ j → j < 30 → μ j ≤ μ i) ∧\n      (tightCayleyAdjacency A S).charpoly =\n        (Finset.univ.prod fun j : Fin 30 => Polynomial.X - Polynomial.C (μ j.val)) ∧\n      (∀ i : ℕ, i < 20 → μ (i + 10) ≤ desarguesEigenvalue i ∧\n        desarguesEigenvalue i ≤ μ i)\n",
+    "state": "preparing",
+    "target_digest": "30a36bc89d088706c9854f58a48ee6eaece2a17169928657d6fa69ed512a8220"
+  },
+  "target_id": "proposition"
+}
