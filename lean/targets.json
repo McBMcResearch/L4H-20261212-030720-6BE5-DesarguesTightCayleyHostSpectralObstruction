@@ -24,6 +24,30 @@
           "value": "判断紧性引理与邻接谱能否解决无计算机下界留下的紧候选。"
         }
       },
+      "review": {
+        "boundary_cases": "The interlacing checks all twenty Desargues entries and the host comparisons end at the thirtieth entry. Non-strict inequalities admit ties.",
+        "correspondence": {
+          "conclusion": "The frozen positive proposition says that no allowed host can satisfy both sets of necessary conditions. A counterexample would refute the sufficiency of the stated conditions.",
+          "correspondence": "The neighbor counts encode the centered indicator eigenvector condition. The characteristic polynomial and descending order determine the host eigenvalues, and the two pointwise inequalities implement Cauchy interlacing.",
+          "definitions": "Section Two defines the finite additive Cayley graph, Proposition Four dot Eleven identifies the Desargues incidence graph, and Lemma Six dot One describes its hypothetical tight complement in the host.",
+          "hypotheses": "The host is connected, abelian, of order thirty and degree six. The subset under consideration has ten vertices and the host spectrum is its real adjacency spectrum counted with multiplicity.",
+          "reviewer": "site-review-Fxaf7HupXPlD1hW5eDjnzLJ_CIdujCrv5hHv-iXgn_M",
+          "scope": "The tight order thirty and degree six candidate is the expressly posed first part of the last sentence. The order thirty and degree five question and the overall structural lower bound have separate scopes.",
+          "source_statement": "The reviewed statement is the first question in the last sentence of Problem Two under Open Problems in version one, read with Remark Six dot Seven."
+        },
+        "dependencies": "The source correspondence uses the paper’s connected reduction, graph construction, tightness lemma and interlacing remark. Lean imports Mathlib for finite groups and the characteristic polynomial of a real matrix.",
+        "domains": "Host vertices range over a finite additive abelian group, subsets are finite sets, and the ordered spectra are real lists represented through bounded natural indices.",
+        "evidence": {
+          "audit_sha256": "82d245610fd981388a4b7582fd49f7e03d8f9f40c6d653d206edf6fe51ea59f0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "626ed12b1b011a15440fa55b0251d2fa1b05386a1574e8005d1b125ad096c66c"
+        },
+        "nonvacuity": "Connected order thirty Cayley candidates exist with six distinct nonzero symmetric generators, and sets of ten vertices are available in each candidate. Compatibility of the further conditions remains the question.",
+        "preparer": "site-publication-5e945f578123f3b3eeb0abac3d54b2eee29f16a1",
+        "reviewer": "site-review-Fxaf7HupXPlD1hW5eDjnzLJ_CIdujCrv5hHv-iXgn_M",
+        "source_sha256": "98096c5660d5d91942bac6caff9937081671cdbcf72fc06f3f7c4ce2eeb8b731",
+        "target_digest": "30a36bc89d088706c9854f58a48ee6eaece2a17169928657d6fa69ed512a8220"
+      },
       "source": {
         "authors": [
           "Rigobert Fokam Souop",
@@ -35,7 +59,7 @@
         "revision": "5e945f578123f3b3eeb0abac3d54b2eee29f16a1",
         "sha256": "98096c5660d5d91942bac6caff9937081671cdbcf72fc06f3f7c4ce2eeb8b731"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "30a36bc89d088706c9854f58a48ee6eaece2a17169928657d6fa69ed512a8220"
     }
   }
